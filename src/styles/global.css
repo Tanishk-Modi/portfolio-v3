@@ -1,0 +1,15 @@
+:root {
+    --color-bg: #101110;
+    --color-text: #d7d6c8;
+    --color-accent: #a6b88a;
+    --color-border: #353830;
+
+    --font-heading: "Your Heading Font", sans-serif;
+    --font-body: "Your Body Font", monospace;
+
+    --content-width: 960px;
+
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 32px;
+}
