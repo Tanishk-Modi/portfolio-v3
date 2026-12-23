@@ -7,28 +7,30 @@
         <span class="filetype">Research</span>
 
         <div>
-            <h3><a href="/documents/Quantum_Notes.pdf" target="_blank" rel="noopener noreferrer">Quantum research notes</a></h3>
+            <h3>Quantum research notes</h3>
             <p>Foundations and algorithms in quantum computing.</p>
         </div>
+        <a class="note-link" href="/documents/Quantum_Notes.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read quantum research notes (opens in a new tab)">Read</a>
     </article>
 
     <article>
         <span class="filetype">Data Science</span>
 
         <div>
-            <h3><a href="/documents/datascienceproject.html" target="_blank" rel="noopener noreferrer">Polymarket prediction market analysis</a></h3>
+            <h3>Polymarket prediction market analysis</h3>
             <p>
                 Exploring market microstructure and trading
                 volume across categories.
             </p>
         </div>
+        <a class="note-link" href="/documents/datascienceproject.html" target="_blank" rel="noopener noreferrer" aria-label="Read Polymarket prediction market analysis (opens in a new tab)">Read</a>
     </article>
 </section>
 
 <style>
     article {
         display: grid;
-        grid-template-columns: 100px 1fr;
+        grid-template-columns: 100px minmax(0, 1fr) auto;
         align-items: baseline;
         gap: 20px;
         padding: 20px 0;
@@ -57,9 +59,17 @@
         color: var(--color-muted);
     }
 
+    .note-link {
+        color: var(--color-accent);
+        font-size: 13px;
+        text-decoration: none;
+        border-bottom: 1px solid var(--color-accent);
+        padding-bottom: 2px;
+    }
+
     @media (max-width: 720px) {
         article {
-            grid-template-columns: 77px 1fr;
+            grid-template-columns: 77px minmax(0, 1fr) auto;
             gap: 10px;
         }
 

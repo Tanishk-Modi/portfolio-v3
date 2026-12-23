@@ -3,7 +3,7 @@
         TM<span aria-hidden="true">▪</span>
     </a>
 
-    <nav aria-label="Main navigation">
+    <nav class="main-nav" aria-label="Main navigation">
         <ul>
             <li><a href="/#projects">work</a></li>
             <li><a href="/#experience">experience</a></li>
@@ -12,6 +12,16 @@
         </ul>
     </nav>
 </header>
+
+<script>
+    document.querySelectorAll(".main-nav a, .work-link, .project > summary, .note-link, footer a").forEach((element) => {
+        element.addEventListener("click", () => {
+            const sound = new Audio("/sounds/click.ogg");
+            sound.volume = 0.3;
+            sound.play().catch((error) => console.error("Click sound failed:", error));
+        });
+    });
+</script>
 
 <style>
     header {
