@@ -3,6 +3,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import Experience from "../components/Experience.astro";
 import Project from "../components/Project.astro";
+import Notes from "../components/Notes.astro";
+import About from "../components/About.astro";
 ---
 
 <BaseLayout
@@ -11,24 +13,47 @@ import Project from "../components/Project.astro";
 >
     <main>
         <Hero />
-        <Experience />
 
-        <section id="projects">
-            <h2>Projects</h2>
+        <section id="projects" class="section">
+            <header class="section-header">
+                <h2>Selected Work</h2>
+                <p>Software &amp; experiments</p>
+            </header>
 
-            <Project
-                title="Fetch"
-                description="Semantic retrieval of physical objects
-                using computer vision and a motorized carousel."
-                technologies="Python, OpenCV, CLIP, FastAPI"
-            />
+            <div class="project-list">
+                <Project
+                    year="2026"
+                    title="Fetch"
+                    description="Semantic search for physical objects."
+                    technologies="Python / CLIP / OpenCV"
+                >
+                    A physical storage system that catalogs objects
+                    through computer vision.
+                </Project>
 
-            <Project
-                title="Raycasting Engine"
-                description="A software-rendered 3D environment
-                built from scratch."
-                technologies="Java, AWT"
-            />
+                <Project
+                    year="2025"
+                    title="Raycasting Engine"
+                    description="Software-rendered 3D maze with A* pathfinding."
+                    technologies="Java / AWT"
+                >
+                    A retro-style maze game built around a custom
+                    raycasting renderer.
+                </Project>
+
+                <Project
+                    year="2026"
+                    title="Movie Match"
+                    description="Find a movie everyone wants to watch."
+                    technologies="Kotlin / Firebase"
+                >
+                    A collaborative Android app where friends join a room, swipe through the same selection of movies, and are notified when everyone likes the same film.
+                </Project>
+            </div>
         </section>
+
+        <Experience />
+        <Notes />
+        <About />
     </main>
 </BaseLayout>

@@ -1,17 +1,99 @@
-<section id="experience">
-    <h2>Experience</h2>
+<section id="experience" class="section">
+    <header class="section-header">
+        <h2>Experience</h2>
+    </header>
 
     <article>
-        <h3>Naval Air Warfare Center Aircraft Division</h3>
-        <p>Software Engineering Intern</p>
-        <p>
-            <time datetime="2026-06">June 2026</time> –
-            <time datetime="2026-07">July 2026</time>
-        </p>
+        <p class="year">Summer 2026</p>
+
+        <div>
+            <h3>Naval Air Warfare Center Aircraft Division</h3>
+            <p class="role">Software Engineering Intern</p>
+            <p>
+                Built a full-stack platform for benchmarking
+                computational algorithms and asynchronously
+                executing experiments.
+            </p>
+        </div>
     </article>
 
     <article>
-        <h3>TerpLabs</h3>
-        <p>Backend Developer</p>
+        <p class="year">2025 — 2026</p>
+
+        <div>
+            <h3>TerpLabs</h3>
+            <p class="role">Software Engineering Intern</p>
+            <p>
+                Worked on the backend of a student subleasing
+                platform, including its Express API, database
+                queries, and S3 image upload pipeline.
+            </p>
+        </div>
+    </article>
+
+    <article>
+        <p class="year">2025</p>
+
+        <div>
+            <h3>UMD FIRE</h3>
+            <p class="role">Undergraduate Researcher</p>
+            <p>
+                Programmed servo control for a bioinspired
+                underwater robot.
+            </p>
+        </div>
     </article>
 </section>
+
+<style>
+    article {
+        display: grid;
+        grid-template-columns: 190px 1fr;
+        gap: 20px;
+        padding: 23px 0;
+        border-top: 1px solid var(--color-border);
+    }
+
+    article:last-child {
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.5;
+        color: var(--color-text);
+    }
+
+    article p {
+        margin: 0;
+        font-size: 16px;
+        color: var(--color-muted);
+    }
+
+    article p.role {
+        margin: 4px 0 9px;
+        font-size: 13px;
+        color: var(--color-accent);
+    }
+
+    @media (max-width: 720px) {
+        article {
+            grid-template-columns: 96px 1fr;
+            gap: 10px;
+        }
+
+        h3 {
+            font-size: 16px;
+        }
+
+        article p {
+            font-size: 14px;
+        }
+
+        article p.role {
+            font-size: 12px;
+        }
+    }
+</style>

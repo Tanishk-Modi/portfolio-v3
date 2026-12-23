@@ -1,8 +1,42 @@
 <footer id="contact">
-    <div class="social-links">
-        <a href="https://github.com/MrGhost7969">GitHub</a>
-        <a href="mailto:YOUR_EMAIL">Email</a>
-    </div>
-
     <small>&copy; {new Date().getFullYear()} Tanishk Modi</small>
+
+    <div class="social-links">
+        <a href="https://github.com/Tanishk-Modi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/tanishk-modi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:tanishkmodi9@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
+    </div>
 </footer>
+
+<style>
+    footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 25px 0 35px;
+        border-top: 1px solid var(--color-border);
+        font-size: 12px;
+        color: var(--color-soft);
+    }
+
+    small {
+        font-size: inherit;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 24px;
+    }
+
+    a {
+        color: var(--color-accent);
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+</style>

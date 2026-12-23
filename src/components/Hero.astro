@@ -4,16 +4,93 @@ import Artifact from "./Artifact.astro";
 
 <section class="hero">
     <div class="hero-content">
-        <h1>Tanishk Modi</h1>
+        <p class="location">▪ University of Maryland</p>
 
-        <p>Computer Science at the University of Maryland.</p>
+        <h1>
+            Tanishk<br />
+            Modi<span class="period">.</span>
+        </h1>
 
-        <p>
-            Interested in software systems, computer graphics,
-            and computational algorithms.
+        <p class="intro">Computer science student.</p>
+
+        <p class="description">
+            I build software systems and occasionally venture
+            into computer graphics, hardware, and computational
+            experiments.
         </p>
+
+        <p class="previous">Previously at NAWCAD & TerpLabs.</p>
+
+        <a href="#projects" class="work-link">Browse my work</a>
     </div>
 
-    <Artifact />
-
+    <div class="artifact">
+        <Artifact />
+    </div>
 </section>
+
+<style>
+    .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 7%;
+        padding: 96px 0 80px;
+    }
+
+    .location {
+        color: var(--color-accent);
+        font-size: 13px;
+        margin: 0 0 24px;
+    }
+
+    h1 {
+        text-transform: uppercase;
+        font-size: clamp(4rem, 9.3vw, 9.125rem);
+        line-height: 0.79;
+        margin: 0 0 29px;
+    }
+
+    .period,
+    .intro,
+    .work-link {
+        color: var(--color-accent);
+    }
+
+    .intro {
+        margin: 0 0 12px;
+    }
+
+    .description {
+        color: var(--color-muted);
+        max-width: 445px;
+        margin: 0 0 20px;
+    }
+
+    .previous {
+        color: var(--color-soft);
+        font-size: 14px;
+        margin: 0 0 28px;
+    }
+
+    .work-link {
+        font-size: 14px;
+        text-underline-offset: 6px;
+    }
+
+    .artifact {
+        min-width: 0;
+    }
+
+    @media (max-width: 720px) {
+        .hero {
+            grid-template-columns: 1fr;
+            gap: 36px;
+            padding: 48px 0;
+        }
+
+        h1 {
+            font-size: clamp(4.5rem, 19vw, 8rem);
+        }
+    }
+</style>

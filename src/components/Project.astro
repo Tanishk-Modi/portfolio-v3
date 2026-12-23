@@ -1,15 +1,137 @@
 ---
 interface Props {
+    year?: string;
     title: string;
     description: string;
     technologies: string;
 }
 
-const { title, description, technologies } = Astro.props;
+const { year, title, description, technologies } = Astro.props;
 ---
 
-<article class="project">
-    <h3>{title}</h3>
-    <p>{description}</p>
-    <p class="technologies">{technologies}</p>
-</article>
+<details class="project">
+    <summary>
+        <span class="year">
+            {year && <time datetime={year}>{year}</time>}
+        </span>
+
+        <span class="project-info">
+            <span class="title">{title}</span>
+            <span class="description">{description}</span>
+        </span>
+
+        <span class="technologies">{technologies}</span>
+
+        <span class="expand" aria-hidden="true"></span>
+    </summary>
+
+    <div class="project-body">
+        <slot />
+    </div>
+</details>
+
+<style>
+    .project {
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .project:first-child {
+        border-top: 1px solid var(--color-border);
+    }
+
+    summary {
+        display: grid;
+        grid-template-columns:
+            100px minmax(0, 1fr) minmax(175px, 245px) 22px;
+        align-items: center;
+        gap: 18px;
+        padding: 22px 0;
+        cursor: pointer;
+        list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .year {
+        font-size: 13px;
+        color: var(--color-soft);
+    }
+
+    .title {
+        display: block;
+        font-size: 18px;
+        line-height: 1.5;
+    }
+
+    .description {
+        display: block;
+        margin-top: 4px;
+        font-size: 14px;
+        color: var(--color-muted);
+    }
+
+    .technologies {
+        font-size: 13px;
+        color: var(--color-accent);
+        text-align: right;
+    }
+
+    .expand::after {
+        content: "+";
+        display: block;
+        text-align: right;
+        font-size: 20px;
+        color: var(--color-accent);
+    }
+
+    .project[open] .expand::after {
+        content: "−";
+    }
+
+    summary:hover .title {
+        color: var(--color-accent);
+    }
+
+    .project-body {
+        padding: 0 0 24px 118px;
+        color: var(--color-muted);
+        line-height: 1.7;
+    }
+
+    @media (max-width: 1000px) {
+        summary {
+            grid-template-columns: 66px 1fr 185px 17px;
+            gap: 15px;
+        }
+
+        .project-body {
+            padding-left: 81px;
+        }
+    }
+
+    @media (max-width: 720px) {
+        summary {
+            grid-template-columns: 44px minmax(0, 1fr) 17px;
+            gap: 10px;
+            padding: 19px 0;
+        }
+
+        .technologies {
+            display: none;
+        }
+
+        .title {
+            font-size: 16px;
+        }
+
+        .description {
+            font-size: 13px;
+        }
+
+        .project-body {
+            padding-left: 54px;
+        }
+    }
+</style>
