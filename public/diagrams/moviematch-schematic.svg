@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 376" role="img" aria-labelledby="title desc" font-family="DM Mono, ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace">
+<title id="title">MovieMatch architecture</title>
+<desc id="desc">Multiple Kotlin Android clients authenticate anonymously through Firebase, write votes and room membership to Cloud Firestore, listen for live snapshots of room state, members and votes, and retrieve films and posters directly from TMDB. Every client evaluates unanimity among current room members locally and opens its own match screen.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L6 3.5 L0 7" fill="none" stroke="#b1d5a0" stroke-width="1"/></marker></defs>
+<text x="20" y="25" fill="#b1d5a0" font-size="14" font-weight="600" letter-spacing=".7">ANDROID CLIENTS</text>
+<text x="20" y="45" fill="#a3ad9c" font-size="12" >Kotlin / one shared room</text>
+<text x="544" y="25" fill="#b1d5a0" font-size="14" font-weight="600" letter-spacing=".7">CLOUD SERVICES</text>
+<rect x="20" y="58" width="334" height="272" fill="none" stroke="#40513c" stroke-width="0.9" />
+<rect x="43" y="76" width="78" height="112" fill="#152017" stroke="#b1d5a0" stroke-width="1.1" rx="6"/>
+<path d="M71 83 L93 83" fill="none" stroke="#788770" stroke-width="1.1" />
+<rect x="53" y="91" width="58" height="60" fill="#253729" stroke="#40513c" stroke-width="0.9" />
+<circle cx="92" cy="108" r="6" fill="#9ab389" stroke="#9ab389" stroke-width="0.7"/>
+<path d="M54 142 L72 118 L82 131 L92 123 L110 142 V150 H54 Z" fill="#52694e" stroke="#52694e" stroke-width="0.8" />
+<path d="M62 159 L75 159" fill="none" stroke="#788770" stroke-width="1.3" />
+<path d="M93 161 l5 5 l9 -12" fill="none" stroke="#b1d5a0" stroke-width="1.8" />
+<path d="M73 180 L91 180" fill="none" stroke="#788770" stroke-width="0.9" />
+<text x="82" y="208" fill="#a3ad9c" font-size="12" text-anchor="middle">Host</text>
+<rect x="148" y="76" width="78" height="112" fill="#152017" stroke="#b1d5a0" stroke-width="1.1" rx="6"/>
+<path d="M176 83 L198 83" fill="none" stroke="#788770" stroke-width="1.1" />
+<rect x="158" y="91" width="58" height="60" fill="#253729" stroke="#40513c" stroke-width="0.9" />
+<circle cx="197" cy="108" r="6" fill="#9ab389" stroke="#9ab389" stroke-width="0.7"/>
+<path d="M159 142 L177 118 L187 131 L197 123 L215 142 V150 H159 Z" fill="#52694e" stroke="#52694e" stroke-width="0.8" />
+<path d="M167 159 L180 159" fill="none" stroke="#788770" stroke-width="1.3" />
+<path d="M198 161 l5 5 l9 -12" fill="none" stroke="#b1d5a0" stroke-width="1.8" />
+<path d="M178 180 L196 180" fill="none" stroke="#788770" stroke-width="0.9" />
+<text x="187" y="208" fill="#a3ad9c" font-size="12" text-anchor="middle">Member</text>
+<rect x="253" y="76" width="78" height="112" fill="#152017" stroke="#b1d5a0" stroke-width="1.1" rx="6"/>
+<path d="M281 83 L303 83" fill="none" stroke="#788770" stroke-width="1.1" />
+<rect x="263" y="91" width="58" height="60" fill="#253729" stroke="#40513c" stroke-width="0.9" />
+<circle cx="302" cy="108" r="6" fill="#9ab389" stroke="#9ab389" stroke-width="0.7"/>
+<path d="M264 142 L282 118 L292 131 L302 123 L320 142 V150 H264 Z" fill="#52694e" stroke="#52694e" stroke-width="0.8" />
+<path d="M272 159 L285 159" fill="none" stroke="#788770" stroke-width="1.3" />
+<path d="M303 161 l5 5 l9 -12" fill="none" stroke="#b1d5a0" stroke-width="1.8" />
+<path d="M283 180 L301 180" fill="none" stroke="#788770" stroke-width="0.9" />
+<text x="292" y="208" fill="#a3ad9c" font-size="12" text-anchor="middle">Member</text>
+<path d="M34 222 L340 222" fill="none" stroke="#40513c" stroke-width="0.85" />
+<text x="34" y="242" fill="#b1d5a0" font-size="12" font-weight="600">MATCH DETECTION (ON DEVICE)</text>
+<text x="34" y="263" fill="#a3ad9c" font-size="12" >All current members like a film</text>
+<path d="M187 276 V291" fill="none" stroke="#b1d5a0" stroke-width="1.3" marker-end="url(#arrow)"/>
+<rect x="34" y="292" width="306" height="25" fill="#1b291e" stroke="#78936e" stroke-width="0.8" />
+<text x="187" y="309" fill="#e0e9d7" font-size="12" text-anchor="middle" letter-spacing=".8">MATCH SCREEN</text>
+<rect x="544" y="58" width="260" height="170" fill="#162218" stroke="#b1d5a0" stroke-width="1" />
+<text x="557" y="81" fill="#e0e9d7" font-size="15" font-weight="600">FIREBASE</text>
+<text x="557" y="106" fill="#b1d5a0" font-size="13" >Authentication</text>
+<text x="557" y="123" fill="#a3ad9c" font-size="12" >Anonymous user IDs</text>
+<path d="M557 136 L791 136" fill="none" stroke="#40513c" stroke-width="0.8" />
+<text x="557" y="156" fill="#b1d5a0" font-size="13" >Cloud Firestore</text>
+<text x="557" y="177" fill="#a3ad9c" font-size="12" >Shared room state</text>
+<text x="557" y="198" fill="#a3ad9c" font-size="11" >Members · votes · start status</text>
+<rect x="544" y="249" width="260" height="81" fill="#162218" stroke="#40513c" stroke-width="1" />
+<text x="557" y="272" fill="#e0e9d7" font-size="14" font-weight="600">TMDB API</text>
+<text x="557" y="292" fill="#a3ad9c" font-size="12" >Movie catalog &amp; metadata</text>
+<text x="557" y="310" fill="#a3ad9c" font-size="12" >Poster images</text>
+<path d="M354 105 H544" fill="none" stroke="#b1d5a0" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="449" y="96" fill="#a3ad9c" font-size="11" text-anchor="middle">Sign in</text>
+<path d="M354 157 H544" fill="none" stroke="#b1d5a0" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="449" y="148" fill="#a3ad9c" font-size="11" text-anchor="middle">Room &amp; vote writes</text>
+<path d="M544 190 H354" fill="none" stroke="#b1d5a0" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="449" y="183" fill="#b1d5a0" font-size="11" text-anchor="middle">Live snapshots</text>
+<path d="M354 275 H544" fill="none" stroke="#b1d5a0" stroke-width="1.3" marker-end="url(#arrow)"/>
+<text x="449" y="267" fill="#a3ad9c" font-size="11" text-anchor="middle">Movie requests</text>
+<path d="M544 301 H354" fill="none" stroke="#b1d5a0" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="449" y="294" fill="#b1d5a0" font-size="11" text-anchor="middle">Catalog &amp; posters</text>
+<path d="M20 345 L804 345" fill="none" stroke="#40513c" stroke-width="0.8" />
+<path d="M20 358 L44 358" fill="none" stroke="#b1d5a0" stroke-width="1.25" />
+<text x="52" y="362" fill="#a3ad9c" font-size="11" >Requests / writes</text>
+<path d="M220 358 L244 358" fill="none" stroke="#b1d5a0" stroke-width="1.25" stroke-dasharray="4 3"/>
+<text x="252" y="362" fill="#a3ad9c" font-size="11" >Data / live updates</text>
+</svg>

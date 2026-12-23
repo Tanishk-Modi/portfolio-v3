@@ -8,6 +8,7 @@ const SAMPLES = 13;
 const COUNT = RINGS * SAMPLES;
 
 const MORPH_MS = 1250;
+const CYCLE_MS = 10_000;
 const TRAIL_MS = 55; // Increase for a longer afterglow during a drag or morph.
 const SPIN = 0.28;   // Radians per second.
 
@@ -150,9 +151,11 @@ export function mountArtifact(button: HTMLButtonElement) {
     let startX = 0, startY = 0, startYaw = 0, startPitch = 0;
     let dragged = false;
     let afterglow = 0;
+    let cycleTime = 0;
 
     function morph() {
         // Snapshot the current shape, so clicking again mid-morph never snaps.
+        cycleTime = 0;
         source = current.map(point => ({ ...point }));
         index = (index + 1) % shapes.length;
         button.setAttribute("aria-label", shapes[index].name + ". Change shape");
@@ -225,11 +228,16 @@ export function mountArtifact(button: HTMLButtonElement) {
 
     function frame(now: number) {
         frameId = 0;
-        const dt = lastTime ? Math.min(now - lastTime, 50) : 16;
+        const elapsed = lastTime ? now - lastTime : 0;
+        const dt = lastTime ? Math.min(elapsed, 50) : 16;
         lastTime = now;
         if (spinning && pointer === null) {
             yaw += SPIN * dt / 1000;
             roll += 0.075 * dt / 1000;
+            if (!reduced.matches) {
+                cycleTime += elapsed;
+                if (cycleTime >= CYCLE_MS) morph();
+            }
         }
         if (progress < 1) interpolate(dt);
         // Let a drag trail fade away even if the finger stops moving.
@@ -281,6 +289,10 @@ export function mountArtifact(button: HTMLButtonElement) {
             frameId = lastTime = 0;
         }
     }).observe(button);
+
+    document.addEventListener("visibilitychange", () => {
+        lastTime = 0;
+    });
 
     // Pointer capture keeps a drag working even when it leaves the canvas.
     button.addEventListener("pointerdown", e => {

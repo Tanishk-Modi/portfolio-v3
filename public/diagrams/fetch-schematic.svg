@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 550" role="img" aria-labelledby="title desc" font-family="DM Mono, ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace">
+<title id="title">Fetch: visual cataloging and semantic retrieval</title>
+<desc id="desc">A representative camera and carousel feed an OpenCV adaptive background detector. Confirmed additions trigger a fresh cropped frame, a normalized CLIP image embedding and zero-shot label, and a separate background-removed PNG. The inventory stores cell, vector, label and image in memory and JSON. A text query is encoded with CLIP and compared against stored image vectors using cosine similarity; the best cell is moved to only above the threshold. The React grid can also select a cell directly. PySerial sends current and target cell indices to the Arduino. Camera detection is paused during movement and recalibrated afterward.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L6 3.5 L0 7" fill="none" stroke="#b1d5a0" stroke-width="1"/></marker></defs>
+<text x="20" y="26" fill="#b1d5a0" font-size="12" font-weight="600" letter-spacing=".35">01 / CATALOG</text>
+<path d="M20 40 L940 40" fill="none" stroke="#40513c" stroke-width="0.8" />
+<text x="20" y="65" fill="#e0e9d7" font-size="13" font-weight="600">CAMERA STATION</text>
+<rect x="78" y="79" width="48" height="22" fill="#24352a" stroke="#b1d5a0" stroke-width="1.2" />
+<rect x="94" y="100" width="17" height="8" fill="#25382a" stroke="#b1d5a0" stroke-width="1" />
+<circle cx="102" cy="90" r="4.5" fill="#122016" stroke="#b1d5a0" stroke-width="0.8"/>
+<path d="M94 108 L123 155 M111 108 L173 155" fill="none" stroke="#788770" stroke-width="0.9" stroke-dasharray="3 3"/>
+<path d="M36 153 V162 A70 24 0 0 0 176 162 V153" fill="#202b22" stroke="#40513c" stroke-width="1.1" />
+<ellipse cx="106" cy="153" rx="70" ry="24" fill="#172418" stroke="#b1d5a0" stroke-width="1.25" />
+<path d="M106 153 L171.78 161.21 A70 24 0 0 1 118.16 176.64 Z" fill="#38533a" stroke="#86ad77" stroke-width="1.15" />
+<path d="M106 153 L171.78 161.21" fill="none" stroke="#688560" stroke-width="0.85" />
+<path d="M106 153 L118.16 176.64" fill="none" stroke="#688560" stroke-width="0.85" />
+<path d="M106 153 L52.38 168.43" fill="none" stroke="#688560" stroke-width="0.85" />
+<path d="M106 153 L40.22 144.79" fill="none" stroke="#688560" stroke-width="0.85" />
+<path d="M106 153 L93.84 129.36" fill="none" stroke="#688560" stroke-width="0.85" />
+<path d="M106 153 L159.62 137.57" fill="none" stroke="#688560" stroke-width="0.85" />
+<ellipse cx="106" cy="153" rx="6.65" ry="2.88" fill="#aec5a4" stroke="#688560" stroke-width="0.8" />
+<g transform="translate(139.6 164.76) scale(0.9722222222222222) rotate(-35)">
+<rect x="-2" y="-11" width="4" height="17" fill="#e0e9d7" stroke="none" stroke-width="1" />
+<path d="M-2 6 L0 11 L2 6 Z" fill="#e0e9d7" stroke="#e0e9d7" stroke-width="0" />
+<rect x="-2" y="-13" width="4" height="2" fill="#c9d8c2" stroke="none" stroke-width="1" />
+</g>
+<text x="106" y="202" fill="#a3ad9c" font-size="12" text-anchor="middle">current cell k</text>
+<text x="20" y="225" fill="#a3ad9c" font-size="11" >Webcam / motorized platter</text>
+<path d="M190 133 H218" fill="none" stroke="#b1d5a0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="224" y="65" fill="#e0e9d7" font-size="13" font-weight="600">OPENCV</text>
+<text x="224" y="84" fill="#a3ad9c" font-size="12" >Adaptive background</text>
+<rect x="224" y="98" width="48" height="40" fill="#131c14" stroke="#40513c" stroke-width="0.8" />
+<path d="M231 125 L265 125" fill="none" stroke="#364a34" stroke-width="1" />
+<rect x="282" y="98" width="48" height="40" fill="#131c14" stroke="#40513c" stroke-width="0.8" />
+<g transform="translate(306.0 118) scale(0.92) rotate(-35)">
+<rect x="-2" y="-11" width="4" height="17" fill="#b1d5a0" stroke="none" stroke-width="1" />
+<path d="M-2 6 L0 11 L2 6 Z" fill="#b1d5a0" stroke="#b1d5a0" stroke-width="0" />
+<rect x="-2" y="-13" width="4" height="2" fill="#c9d8c2" stroke="none" stroke-width="1" />
+</g>
+<rect x="340" y="98" width="48" height="40" fill="#131c14" stroke="#40513c" stroke-width="0.8" />
+<g transform="translate(364.0 118) scale(0.92) rotate(-35)">
+<rect x="-2" y="-11" width="4" height="17" fill="#e0e9d7" stroke="none" stroke-width="1" />
+<path d="M-2 6 L0 11 L2 6 Z" fill="#e0e9d7" stroke="#e0e9d7" stroke-width="0" />
+<rect x="-2" y="-13" width="4" height="2" fill="#c9d8c2" stroke="none" stroke-width="1" />
+</g>
+<path d="M345 104 H352 M345 104 V111 M383 132 H376 M383 132 V125" fill="none" stroke="#b1d5a0" stroke-width="0.8" />
+<text x="248" y="153" fill="#a3ad9c" font-size="10" text-anchor="middle">BG</text>
+<text x="306" y="153" fill="#a3ad9c" font-size="10" text-anchor="middle">FRAME</text>
+<text x="364" y="153" fill="#a3ad9c" font-size="10" text-anchor="middle">MASK</text>
+<text x="277" y="122" fill="#b1d5a0" font-size="13" text-anchor="middle">−</text>
+<text x="335" y="122" fill="#b1d5a0" font-size="12" text-anchor="middle">→</text>
+<text x="224" y="174" fill="#a3ad9c" font-size="12" >Threshold + morphology</text>
+<text x="224" y="193" fill="#b1d5a0" font-size="12" >Stable contour → event</text>
+<text x="224" y="214" fill="#a3ad9c" font-size="11" >Add / remove by cell state</text>
+<path d="M391 188 H405 V118 H420" fill="none" stroke="#b1d5a0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M405 188 H420" fill="none" stroke="#b1d5a0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="420" y="65" fill="#e0e9d7" font-size="13" font-weight="600">ON ADD / FRESH CROP</text>
+<rect x="420" y="82" width="205" height="72" fill="#1b291e" stroke="#40513c" stroke-width="1" />
+<text x="430" y="102" fill="#b1d5a0" font-size="13" font-weight="600">CLIP ViT-B/32</text>
+<text x="430" y="121" fill="#a3ad9c" font-size="11" >Normalized image vector</text>
+<text x="430" y="139" fill="#a3ad9c" font-size="11" >→ zero-shot label</text>
+<rect x="420" y="168" width="205" height="45" fill="#1b291e" stroke="#40513c" stroke-width="1" />
+<text x="430" y="187" fill="#b1d5a0" font-size="13" font-weight="600">rembg</text>
+<text x="430" y="202" fill="#a3ad9c" font-size="11" >→ transparent PNG</text>
+<path d="M625 118 H649" fill="none" stroke="#b1d5a0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M625 190 H649" fill="none" stroke="#b1d5a0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="650" y="78" width="290" height="135" fill="#162218" stroke="#b1d5a0" stroke-width="0.9" />
+<text x="662" y="65" fill="#e0e9d7" font-size="13" font-weight="600">INVENTORY</text>
+<text x="662" y="98" fill="#b1d5a0" font-size="13" font-weight="600">Memory + JSON</text>
+<rect x="663" y="108" width="54" height="55" fill="#111a12" stroke="#40513c" stroke-width="1" />
+<g transform="translate(690 136) scale(1.3) rotate(-35)">
+<rect x="-2" y="-11" width="4" height="17" fill="#b1d5a0" stroke="none" stroke-width="1" />
+<path d="M-2 6 L0 11 L2 6 Z" fill="#b1d5a0" stroke="#b1d5a0" stroke-width="0" />
+<rect x="-2" y="-13" width="4" height="2" fill="#c9d8c2" stroke="none" stroke-width="1" />
+</g>
+<text x="729" y="119" fill="#e0e9d7" font-size="12" >cell: k</text>
+<text x="729" y="137" fill="#a3ad9c" font-size="12" >label: pen</text>
+<rect x="729" y="148.9" width="3.6" height="8.2" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.61"/>
+<rect x="735" y="144.7" width="3.6" height="16.6" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.95"/>
+<rect x="741" y="147.5" width="3.6" height="11.0" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.73"/>
+<rect x="747" y="146.1" width="3.6" height="13.799999999999999" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.83"/>
+<rect x="753" y="149.74" width="3.6" height="6.52" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.55"/>
+<rect x="759" y="147.64" width="3.6" height="10.719999999999999" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.71"/>
+<rect x="765" y="144.56" width="3.6" height="16.880000000000003" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.96"/>
+<rect x="771" y="148.13" width="3.6" height="9.739999999999998" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.68"/>
+<rect x="777" y="146.73" width="3.6" height="12.54" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.79"/>
+<rect x="783" y="145.33" width="3.6" height="15.34" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.90"/>
+<rect x="789" y="149.04" width="3.6" height="7.92" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.60"/>
+<rect x="795" y="147.5" width="3.6" height="11.0" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.73"/>
+<rect x="801" y="145.96" width="3.6" height="14.08" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.85"/>
+<rect x="807" y="148.55" width="3.6" height="8.899999999999999" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.64"/>
+<rect x="813" y="145.4" width="3.6" height="15.200000000000001" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.89"/>
+<rect x="819" y="149.6" width="3.6" height="6.800000000000001" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.56"/>
+<rect x="825" y="144.91" width="3.6" height="16.18" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.93"/>
+<rect x="831" y="147.08" width="3.6" height="11.84" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.76"/>
+<rect x="837" y="148.48" width="3.6" height="9.04" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.65"/>
+<rect x="843" y="146.24" width="3.6" height="13.520000000000001" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.82"/>
+<text x="729" y="180" fill="#a3ad9c" font-size="11" >image vector + PNG</text>
+<text x="662" y="199" fill="#a3ad9c" font-size="11" >FastAPI → React inventory grid</text>
+<text x="224" y="239" fill="#788770" font-size="11" >On remove: delete cell record</text>
+<text x="20" y="270" fill="#b1d5a0" font-size="12" font-weight="600" letter-spacing=".35">02 / RETRIEVAL</text>
+<path d="M20 282 L940 282" fill="none" stroke="#40513c" stroke-width="0.8" />
+<path d="M795 213 V247 H585 V310" fill="none" stroke="#b1d5a0" stroke-width="1.25" marker-end="url(#arrow)"/>
+<text x="690" y="239" fill="#b1d5a0" font-size="11" text-anchor="middle">stored image vectors</text>
+<text x="20" y="302" fill="#e0e9d7" font-size="13" font-weight="600">TEXT QUERY</text>
+<rect x="20" y="313" width="178" height="80" fill="#1b291e" stroke="#40513c" stroke-width="1" />
+<text x="32" y="337" fill="#b1d5a0" font-size="13" >&gt; "something</text>
+<text x="32" y="355" fill="#b1d5a0" font-size="13" >   to write with"</text>
+<text x="32" y="378" fill="#a3ad9c" font-size="11" >terminal input</text>
+<path d="M198 352 H216" fill="none" stroke="#b1d5a0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="222" y="302" fill="#e0e9d7" font-size="13" font-weight="600">TEXT ENCODER</text>
+<rect x="222" y="313" width="151" height="80" fill="#1b291e" stroke="#40513c" stroke-width="1" />
+<text x="232" y="332" fill="#b1d5a0" font-size="12" font-weight="600">CLIP ViT-B/32</text>
+<rect x="232" y="346.9" width="3.6" height="8.2" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.61"/>
+<rect x="238" y="342.7" width="3.6" height="16.6" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.95"/>
+<rect x="244" y="345.5" width="3.6" height="11.0" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.73"/>
+<rect x="250" y="344.1" width="3.6" height="13.799999999999999" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.83"/>
+<rect x="256" y="347.74" width="3.6" height="6.52" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.55"/>
+<rect x="262" y="345.64" width="3.6" height="10.719999999999999" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.71"/>
+<rect x="268" y="342.56" width="3.6" height="16.880000000000003" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.96"/>
+<rect x="274" y="346.13" width="3.6" height="9.739999999999998" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.68"/>
+<rect x="280" y="344.73" width="3.6" height="12.54" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.79"/>
+<rect x="286" y="343.33" width="3.6" height="15.34" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.90"/>
+<rect x="292" y="347.04" width="3.6" height="7.92" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.60"/>
+<rect x="298" y="345.5" width="3.6" height="11.0" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.73"/>
+<rect x="304" y="343.96" width="3.6" height="14.08" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.85"/>
+<rect x="310" y="346.55" width="3.6" height="8.899999999999999" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.64"/>
+<rect x="316" y="343.4" width="3.6" height="15.200000000000001" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.89"/>
+<rect x="322" y="347.6" width="3.6" height="6.800000000000001" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.56"/>
+<rect x="328" y="342.91" width="3.6" height="16.18" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.93"/>
+<rect x="334" y="345.08" width="3.6" height="11.84" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.76"/>
+<rect x="340" y="346.48" width="3.6" height="9.04" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.65"/>
+<rect x="346" y="344.24" width="3.6" height="13.520000000000001" fill="#85a77b" stroke="none" stroke-width="1" opacity="0.82"/>
+<text x="232" y="377" fill="#a3ad9c" font-size="11" >unit query vector</text>
+<path d="M373 352 H389" fill="none" stroke="#b1d5a0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="395" y="302" fill="#e0e9d7" font-size="13" font-weight="600">SEMANTIC MATCH</text>
+<rect x="395" y="313" width="207" height="80" fill="#1b291e" stroke="#40513c" stroke-width="1" />
+<text x="405" y="333" fill="#e0e9d7" font-size="15" >sₖ = cos(q, vₖ)</text>
+<text x="405" y="352" fill="#b1d5a0" font-size="13" >k* = argmaxₖ sₖ</text>
+<text x="405" y="374" fill="#a3ad9c" font-size="11" >Accept if max sₖ ≥ threshold</text>
+<path d="M602 352 H624" fill="none" stroke="#b1d5a0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="630" y="302" fill="#e0e9d7" font-size="13" font-weight="600">SERIAL CONTROL</text>
+<rect x="630" y="313" width="150" height="80" fill="#1b291e" stroke="#40513c" stroke-width="1" />
+<text x="640" y="334" fill="#b1d5a0" font-size="12" >PySerial → Arduino</text>
+<text x="640" y="352" fill="#a3ad9c" font-size="11" >current, target</text>
+<text x="640" y="370" fill="#a3ad9c" font-size="11" >cell indices</text>
+<path d="M780 352 H802" fill="none" stroke="#b1d5a0" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="808" y="302" fill="#e0e9d7" font-size="13" font-weight="600">RETRIEVE</text>
+<path d="M814 349 V358 A60 19 0 0 0 934 358 V349" fill="#202b22" stroke="#40513c" stroke-width="1.1" />
+<ellipse cx="874" cy="349" rx="60" ry="19" fill="#172418" stroke="#b1d5a0" stroke-width="1.25" />
+<path d="M874 349 L930.38 355.50 A60 19 0 0 1 884.42 367.71 Z" fill="#38533a" stroke="#86ad77" stroke-width="1.15" />
+<path d="M874 349 L930.38 355.5" fill="none" stroke="#688560" stroke-width="0.85" />
+<path d="M874 349 L884.42 367.71" fill="none" stroke="#688560" stroke-width="0.85" />
+<path d="M874 349 L828.04 361.21" fill="none" stroke="#688560" stroke-width="0.85" />
+<path d="M874 349 L817.62 342.5" fill="none" stroke="#688560" stroke-width="0.85" />
+<path d="M874 349 L863.58 330.29" fill="none" stroke="#688560" stroke-width="0.85" />
+<path d="M874 349 L919.96 336.79" fill="none" stroke="#688560" stroke-width="0.85" />
+<ellipse cx="874" cy="349" rx="5.7" ry="2.28" fill="#aec5a4" stroke="#688560" stroke-width="0.8" />
+<g transform="translate(902.8 358.31) scale(0.8333333333333334) rotate(-35)">
+<rect x="-2" y="-11" width="4" height="17" fill="#e0e9d7" stroke="none" stroke-width="1" />
+<path d="M-2 6 L0 11 L2 6 Z" fill="#e0e9d7" stroke="#e0e9d7" stroke-width="0" />
+<rect x="-2" y="-13" width="4" height="2" fill="#c9d8c2" stroke="none" stroke-width="1" />
+</g>
+<path d="M818 331 C821 310 863 309 883 315" fill="none" stroke="#b1d5a0" stroke-width="1.1" marker-end="url(#arrow)"/>
+<text x="874" y="389" fill="#a3ad9c" font-size="12" text-anchor="middle">target cell k*</text>
+<rect x="20" y="424" width="178" height="46" fill="none" stroke="#40513c" stroke-width="0.9" />
+<rect x="31" y="436" width="10" height="10" fill="#172219" stroke="#40513c" stroke-width="0.75" />
+<rect x="43" y="436" width="10" height="10" fill="#172219" stroke="#40513c" stroke-width="0.75" />
+<rect x="55" y="436" width="10" height="10" fill="#3b543b" stroke="#b1d5a0" stroke-width="0.75" />
+<rect x="31" y="448" width="10" height="10" fill="#172219" stroke="#40513c" stroke-width="0.75" />
+<rect x="43" y="448" width="10" height="10" fill="#172219" stroke="#40513c" stroke-width="0.75" />
+<rect x="55" y="448" width="10" height="10" fill="#172219" stroke="#40513c" stroke-width="0.75" />
+<text x="75" y="443" fill="#e0e9d7" font-size="12" >React grid</text>
+<text x="75" y="459" fill="#a3ad9c" font-size="11" >click a slot</text>
+<path d="M198 447 H705 V394" fill="none" stroke="#b1d5a0" stroke-width="1.15" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<text x="442" y="438" fill="#a3ad9c" font-size="11" text-anchor="middle">Direct cell index · bypasses semantic matching</text>
+<text x="395" y="411" fill="#c0ab7e" font-size="11" >Below threshold → no match</text>
+<path d="M20 490 L940 490" fill="none" stroke="#40513c" stroke-width="0.8" />
+<text x="20" y="516" fill="#b1d5a0" font-size="12" font-weight="600">MOTION GUARD</text>
+<text x="142" y="516" fill="#a3ad9c" font-size="12" >Pause camera detection before rotation; recalibrate after settling.</text>
+<text x="20" y="539" fill="#788770" font-size="10" >Diagram is schematic; platter geometry and slot count are illustrative.</text>
+</svg>
