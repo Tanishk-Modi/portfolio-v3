@@ -25,6 +25,9 @@
 
     --content-width: 1240px;
     --page-gutter: 24px;
+
+    --grain-intensity: 0.78;
+    --grain-size: 200px;
 }
 
 *,
@@ -40,6 +43,7 @@ body {
     font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.65;
+    isolation: isolate;
 }
 
 body > header,
@@ -51,6 +55,19 @@ body > footer {
     );
     margin-inline: auto;
 }
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    pointer-events: none;
+
+    background-image: url("/textures/phosphor-grain.png");
+    background-repeat: repeat;
+    opacity: var(--grain-intensity);
+}
+
 .section {
     border-top: 1px solid var(--color-border);
     padding: 28px 0 52px;
@@ -89,6 +106,14 @@ body > footer {
     .section-header p {
         display: none;
     }
+}
+
+h1,
+h2,
+.wordmark {
+    mask-image: url("/textures/phosphor-wear.png");
+    mask-size: 240px 240px;
+    mask-repeat: repeat;
 }
 
 h1,
