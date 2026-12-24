@@ -5,6 +5,7 @@ import Experience from "../components/Experience.astro";
 import Project from "../components/Project.astro";
 import Notes from "../components/Notes.astro";
 import About from "../components/About.astro";
+import Marginalia from "../components/Marginalia.astro";
 ---
 
 <BaseLayout
@@ -49,8 +50,18 @@ import About from "../components/About.astro";
                     A pseudo-3D renderer written from scratch in Java without a graphics engine. Includes collision detection, real-time movement, and a woolly mammoth that pursues you using A* pathfinding.
 
                     <figure class="project-diagram">
-                        <img src="/diagrams/raycasting-schematic.svg"
-                            alt="Raycasting projection and A* pathfinding">
+                        <div class="raycasting-schematic">
+                            <img src="/diagrams/raycasting-schematic.svg"
+                                alt="Raycasting projection maps one ray to each screen column, alongside A* pathfinding">
+                            <div class="raycasting-note">
+                                <Marginalia left="96%" top="29%" rotation="-2deg" size="18px" color="var(--color-accent)">
+                                    <svg width="45" height="32" viewBox="0 0 45 32" aria-hidden="true">
+                                        <path d="M43 3 C31 4 19 13 5 25 M5 25 L14 23 M5 25 L9 17" />
+                                    </svg>
+                                    <span>one ray per column</span>
+                                </Marginalia>
+                            </div>
+                        </div>
                     </figure>
 
                 </Project>
@@ -78,3 +89,17 @@ import About from "../components/About.astro";
         <About />
     </main>
 </BaseLayout>
+
+<style>
+    .raycasting-schematic {
+        position: relative;
+        max-width: 800px;
+    }
+
+    /* The annotation uses the margin beside the screen-space projection. */
+    @media (max-width: 1140px) {
+        .raycasting-note {
+            display: none;
+        }
+    }
+</style>

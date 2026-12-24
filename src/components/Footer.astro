@@ -1,7 +1,17 @@
+---
+import Marginalia from "./Marginalia.astro";
+---
+
 <footer id="contact">
     <small>&copy; {new Date().getFullYear()} Tanishk Modi</small>
 
     <div class="social-links">
+        <Marginalia right="var(--footer-note-right)" bottom="calc(100% + 27px)" rotation="-2deg" size="19px">
+            <span class="footer-note-text">let's connect!</span>
+            <svg class="footer-note-arrow" width="38" height="34" viewBox="0 0 38 34" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4 3 C9 4 25 7 28 28 M28 28 L22 22 M28 28 L32 20" vector-effect="non-scaling-stroke" />
+            </svg>
+        </Marginalia>
         <a href="https://github.com/Tanishk-Modi" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/tanishk-modi/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="mailto:tanishkmodi9@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
@@ -26,8 +36,26 @@
     }
 
     .social-links {
+        --footer-note-right: 65px;
+        position: relative;
         display: flex;
         gap: 24px;
+    }
+
+    .footer-note-text {
+        align-self: flex-start;
+        padding-top: 2px;
+    }
+
+    @media (max-width: 389px) {
+        /* Reach the links after the footer wraps onto two rows. */
+        .social-links {
+            --footer-note-right: 0px;
+        }
+
+        .footer-note-arrow {
+            height: 74px;
+        }
     }
 
     a {

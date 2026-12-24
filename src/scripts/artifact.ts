@@ -1,4 +1,4 @@
-// All three shapes use the same number of points. Point i always travels
+// All shapes use the same number of points. Point i always travels
 // to point i on the next surface, so we can morph without creating particles.
 type Point = { x: number; y: number; z: number };
 
@@ -11,6 +11,7 @@ const MORPH_MS = 1250;
 const CYCLE_MS = 10_000;
 const TRAIL_MS = 55; // Increase for a longer afterglow during a drag or morph.
 const SPIN = 0.28;   // Radians per second.
+const HOLD_MS = 250;
 
 // This (2, 3) torus knot circles the center twice and rises and falls three times.
 function knotCenter(t: number): Point {
@@ -127,15 +128,23 @@ function lorenz(): Point[] {
 export function mountArtifact(button: HTMLButtonElement) {
     const canvas = button.querySelector("canvas");
     if (!canvas) throw new Error("Artifact canvas not found.");
+    const container = button.parentElement;
+    const annotation = container?.querySelector(".artifact-annotation");
+    const annotationName = container?.querySelector(".artifact-annotation-name");
+    const annotationDescription = container?.querySelector(".artifact-annotation-description");
+    const instructions = button.getAttribute("aria-description");
+    if (!container || !annotation || !annotationName || !annotationDescription || !instructions) {
+        throw new Error("Artifact annotation or instructions not found.");
+    }
     const context = canvas.getContext("2d");
     if (!context) throw new Error("Artifact requires a Canvas 2D context.");
     const ctx = context;
 
-    // Generate the geometry once. Only interpolation and projection run per frame.
+    const trefoilShape = { name: "Trefoil knot", description: "the simplest nontrivial knot.", points: trefoil() };
     const shapes = [
-        { name: "Trefoil knot", points: trefoil() },
-        { name: "Möbius strip", points: mobius() },
-        { name: "Lorenz attractor", points: lorenz() },
+        trefoilShape,
+        { name: "Möbius strip", description: "one surface, one boundary.", points: mobius() },
+        { name: "Lorenz attractor", description: "deterministic chaos.", points: lorenz() },
     ];
     let index = 0;
     let source = shapes[0].points;
@@ -152,13 +161,31 @@ export function mountArtifact(button: HTMLButtonElement) {
     let dragged = false;
     let afterglow = 0;
     let cycleTime = 0;
+    let hover: { x: number; y: number } | null = null;
+    let holding = false, pressStarted = 0, suppressClick = false;
+    let lastPointerX = 0, lastPointerY = 0, lastPointerTime = 0;
+    let yawVelocity = 0, pitchVelocity = 0;
+    let physicsMoving = false;
+    const offsetX = new Float32Array(COUNT), offsetY = new Float32Array(COUNT);
+    const velocityX = new Float32Array(COUNT), velocityY = new Float32Array(COUNT);
+    const projectedX = new Float32Array(COUNT), projectedY = new Float32Array(COUNT);
+
+    function updateAnnotation() {
+        const shape = shapes[index];
+        annotationName.textContent = shape.name;
+        annotationDescription.textContent = `— ${shape.description}`;
+        annotation.classList.toggle("artifact-annotation-left", shape === trefoilShape);
+        button.setAttribute("aria-label", shape.name + ". Change shape");
+        button.setAttribute("aria-description", `${shape.description} ${instructions}`);
+    }
+    updateAnnotation();
 
     function morph() {
         // Snapshot the current shape, so clicking again mid-morph never snaps.
         cycleTime = 0;
         source = current.map(point => ({ ...point }));
         index = (index + 1) % shapes.length;
-        button.setAttribute("aria-label", shapes[index].name + ". Change shape");
+        updateAnnotation();
         progress = 0;
         requestDraw();
     }
@@ -197,11 +224,16 @@ export function mountArtifact(button: HTMLButtonElement) {
         const cy = Math.cos(yaw), sy = Math.sin(yaw);
         const cz = Math.cos(roll), sz = Math.sin(roll);
         const scale = Math.min(width, height) * 0.179;
+        const unit = Math.min(width, height);
+        const seconds = dt / 1000;
+        const damping = Math.exp(-9 * seconds);
+        let unsettled = false;
         // Higher refresh rates deposit more dots per second. Dim each pass accordingly.
         const intensity = trails ? Math.min(1, dt / 19) : 1;
         ctx.fillStyle = "#39ff88";
 
-        for (const p of current) {
+        for (let i = 0; i < COUNT; i++) {
+            const p = current[i];
             // Rotate around X, Y and Z, keeping the original points unchanged.
             const y1 = p.y * cx - p.z * sx;
             const z1 = p.y * sx + p.z * cx;
@@ -213,11 +245,42 @@ export function mountArtifact(button: HTMLButtonElement) {
             // Perspective makes nearby dots spread apart, brighten and grow.
             const zoom = scale * 7.5 / (7.5 - depth);
             const size = depth > 0 ? 1.65 : 1.1;
+            const baseX = x * zoom / unit, baseY = y * zoom / unit;
+            projectedX[i] = baseX;
+            projectedY[i] = baseY;
+
+            if (!reduced.matches) {
+                // Offsets are in screen-space units so each particle springs back
+                // to its own rotating, morphing point without changing the geometry.
+                const targetX = holding ? -baseX * 0.97 : 0;
+                const targetY = holding ? -baseY * 0.97 : 0;
+                let ax = (targetX - offsetX[i]) * 32;
+                let ay = (targetY - offsetY[i]) * 32;
+                if (hover && pointer === null && !holding) {
+                    const dx = hover.x - baseX - offsetX[i];
+                    const dy = hover.y - baseY - offsetY[i];
+                    const distance = Math.hypot(dx, dy);
+                    if (distance < 0.4) {
+                        const attraction = 18 * (1 - distance / 0.4) ** 2;
+                        ax += dx * attraction;
+                        ay += dy * attraction;
+                    }
+                }
+                velocityX[i] = (velocityX[i] + ax * seconds) * damping;
+                velocityY[i] = (velocityY[i] + ay * seconds) * damping;
+                offsetX[i] += velocityX[i] * seconds;
+                offsetY[i] += velocityY[i] * seconds;
+                if (Math.abs(ax) + Math.abs(ay) > 0.003 ||
+                    Math.abs(velocityX[i]) + Math.abs(velocityY[i]) > 0.001) {
+                    unsettled = true;
+                }
+            }
             ctx.globalAlpha = intensity * Math.max(0.15, Math.min(0.95, 0.5 + depth * 0.18));
-            ctx.fillRect(width / 2 + x * zoom - size / 2,
-                         height / 2 + y * zoom - size / 2, size, size);
+            ctx.fillRect(width / 2 + x * zoom + offsetX[i] * unit - size / 2,
+                         height / 2 + y * zoom + offsetY[i] * unit - size / 2, size, size);
         }
         ctx.globalAlpha = 1;
+        return unsettled;
     }
 
     // Keep at most one frame queued. Stop scheduling when paused or offscreen.
@@ -231,6 +294,10 @@ export function mountArtifact(button: HTMLButtonElement) {
         const elapsed = lastTime ? now - lastTime : 0;
         const dt = lastTime ? Math.min(elapsed, 50) : 16;
         lastTime = now;
+        if (pointer !== null && !dragged && !holding && !reduced.matches && now - pressStarted >= HOLD_MS) {
+            holding = true;
+            physicsMoving = true;
+        }
         if (spinning && pointer === null) {
             yaw += SPIN * dt / 1000;
             roll += 0.075 * dt / 1000;
@@ -239,12 +306,24 @@ export function mountArtifact(button: HTMLButtonElement) {
                 if (cycleTime >= CYCLE_MS) morph();
             }
         }
+        if (pointer === null && !reduced.matches) {
+            yaw += yawVelocity * dt / 1000;
+            pitch += pitchVelocity * dt / 1000;
+            const friction = Math.exp(-2.5 * dt / 1000);
+            yawVelocity *= friction;
+            pitchVelocity *= friction;
+            if (Math.abs(yawVelocity) < 0.005) yawVelocity = 0;
+            if (Math.abs(pitchVelocity) < 0.005) pitchVelocity = 0;
+        }
         if (progress < 1) interpolate(dt);
         // Let a drag trail fade away even if the finger stops moving.
         afterglow = reduced.matches ? 0 : Math.max(0, afterglow - dt);
-        const moving = progress < 1 || afterglow > 0;
-        draw(dt, moving);
-        if ((spinning && pointer === null) || moving) requestDraw();
+        const momentum = pointer === null && (yawVelocity !== 0 || pitchVelocity !== 0);
+        const moving = progress < 1 || afterglow > 0 || physicsMoving || holding || momentum;
+        physicsMoving = draw(dt, moving);
+        const waitingForHold = pointer !== null && !dragged && !holding && !reduced.matches;
+        if ((spinning && pointer === null) || progress < 1 || afterglow > 0 ||
+            physicsMoving || momentum || waitingForHold) requestDraw();
         else lastTime = 0;
     }
 
@@ -294,9 +373,39 @@ export function mountArtifact(button: HTMLButtonElement) {
         lastTime = 0;
     });
 
+    function updateHover(e: PointerEvent) {
+        if (e.pointerType !== "mouse" || reduced.matches) return;
+        const bounds = button.getBoundingClientRect();
+        const x = e.clientX - bounds.left, y = e.clientY - bounds.top;
+        const unit = Math.min(width, height);
+        hover = unit && x >= 0 && x <= bounds.width && y >= 0 && y <= bounds.height
+            ? { x: (x - width / 2) / unit, y: (y - height / 2) / unit }
+            : null;
+        physicsMoving = true;
+        requestDraw();
+    }
+
+    function releaseParticles() {
+        for (let i = 0; i < COUNT; i++) {
+            let x = projectedX[i] + offsetX[i], y = projectedY[i] + offsetY[i];
+            let distance = Math.hypot(x, y);
+            if (distance < 0.01) {
+                x = projectedX[i];
+                y = projectedY[i];
+                distance = Math.hypot(x, y);
+            }
+            if (distance > 0) {
+                velocityX[i] += x / distance * 1.8;
+                velocityY[i] += y / distance * 1.8;
+            }
+        }
+        physicsMoving = true;
+    }
+
     // Pointer capture keeps a drag working even when it leaves the canvas.
     button.addEventListener("pointerdown", e => {
         if (!e.isPrimary || e.button !== 0 || pointer !== null) return;
+        if (e.pointerType === "touch") button.dataset.annotationTouch = "";
         pointer = e.pointerId;
         button.setPointerCapture(pointer);
         startX = e.clientX;
@@ -304,25 +413,73 @@ export function mountArtifact(button: HTMLButtonElement) {
         startYaw = yaw;
         startPitch = pitch;
         dragged = false;
+        holding = false;
+        suppressClick = false;
+        hover = null;
+        yawVelocity = pitchVelocity = 0;
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        lastPointerTime = e.timeStamp;
+        pressStarted = performance.now();
+        requestDraw();
     });
     button.addEventListener("pointermove", e => {
-        if (pointer !== e.pointerId) return;
+        if (pointer !== e.pointerId) {
+            if (pointer === null) updateHover(e);
+            return;
+        }
         const dx = e.clientX - startX, dy = e.clientY - startY;
-        if (!dragged && Math.hypot(dx, dy) < 6) return;
+        if (holding || (!dragged && Math.hypot(dx, dy) < 6)) return;
         dragged = true;
         afterglow = TRAIL_MS * 4;
         yaw = startYaw + dx * 0.008;
         pitch = startPitch + dy * 0.008;
+        const seconds = Math.max((e.timeStamp - lastPointerTime) / 1000, 0.001);
+        yawVelocity = Math.max(-5, Math.min(5, (e.clientX - lastPointerX) * 0.008 / seconds));
+        pitchVelocity = Math.max(-5, Math.min(5, (e.clientY - lastPointerY) * 0.008 / seconds));
+        lastPointerX = e.clientX;
+        lastPointerY = e.clientY;
+        lastPointerTime = e.timeStamp;
         requestDraw();
     });
-    button.addEventListener("lostpointercapture", e => {
-        if (pointer !== e.pointerId) return;
-        pointer = null;
+    button.addEventListener("pointerenter", e => {
+        if (pointer === null) updateHover(e);
+    });
+    button.addEventListener("pointerleave", () => {
+        hover = null;
+        physicsMoving = true;
         requestDraw();
+    });
+    function endPointer(e: PointerEvent, cancelled: boolean) {
+        if (pointer !== e.pointerId) return;
+        suppressClick = dragged || holding;
+        if (holding && !cancelled && !reduced.matches) releaseParticles();
+        if (cancelled || reduced.matches || !dragged) yawVelocity = pitchVelocity = 0;
+        else {
+            const friction = Math.exp(-Math.max(0, e.timeStamp - lastPointerTime) / 100);
+            yawVelocity *= friction;
+            pitchVelocity *= friction;
+        }
+        holding = false;
+        pointer = null;
+        if (!cancelled) updateHover(e);
+        requestDraw();
+    }
+    button.addEventListener("pointerup", e => endPointer(e, false));
+    button.addEventListener("pointercancel", e => endPointer(e, true));
+    button.addEventListener("lostpointercapture", e => endPointer(e, true));
+    document.addEventListener("pointerdown", e => {
+        if (e.target instanceof Node && !container.contains(e.target)) {
+            delete button.dataset.annotationTouch;
+        }
+    });
+    button.addEventListener("blur", () => {
+        delete button.dataset.annotationTouch;
     });
     button.addEventListener("click", e => {
         // Keyboard and assistive technology clicks have detail 0.
-        if (!dragged || e.detail === 0) morph();
+        if (!suppressClick || e.detail === 0) morph();
+        suppressClick = false;
     });
     button.addEventListener("keydown", e => {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -331,7 +488,12 @@ export function mountArtifact(button: HTMLButtonElement) {
             case "arrowright": yaw += 0.1; break;
             case "arrowup":    pitch -= 0.1; break;
             case "arrowdown":  pitch += 0.1; break;
-            case "p": if (!e.repeat) spinning = !spinning; break;
+            case "p":
+                if (!e.repeat) {
+                    spinning = !spinning;
+                    yawVelocity = pitchVelocity = 0;
+                }
+                break;
             default: return;
         }
         e.preventDefault();
@@ -339,6 +501,16 @@ export function mountArtifact(button: HTMLButtonElement) {
     });
     reduced.addEventListener("change", () => {
         spinning = !reduced.matches;
+        if (reduced.matches) {
+            hover = null;
+            holding = false;
+            yawVelocity = pitchVelocity = 0;
+            offsetX.fill(0);
+            offsetY.fill(0);
+            velocityX.fill(0);
+            velocityY.fill(0);
+            physicsMoving = false;
+        }
         requestDraw();
     });
 }

@@ -1,5 +1,6 @@
 ---
 import Artifact from "./Artifact.astro";
+import Marginalia from "./Marginalia.astro";
 ---
 
 <section class="hero">
@@ -26,6 +27,14 @@ import Artifact from "./Artifact.astro";
 
     <div class="artifact">
         <Artifact />
+        <div class="artifact-note">
+            <Marginalia right="2%" bottom="0" rotation="-2deg" size="19px">
+                <svg width="48" height="35" viewBox="0 0 48 35" aria-hidden="true">
+                    <path d="M46 31 C30 32 17 24 7 8 M7 8 L8 17 M7 8 L16 11" />
+                </svg>
+                <span>click to change form</span>
+            </Marginalia>
+        </div>
     </div>
 </section>
 
@@ -88,10 +97,15 @@ import Artifact from "./Artifact.astro";
     }
 
     .artifact {
+        position: relative;
         min-width: 0;
     }
 
     @media (max-width: 720px) {
+        .artifact-note {
+            display: none;
+        }
+
         .hero {
             grid-template-columns: 1fr;
             gap: 36px;

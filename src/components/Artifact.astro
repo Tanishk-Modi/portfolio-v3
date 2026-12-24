@@ -1,11 +1,22 @@
-<button
-    type="button"
-    class="artifact-button"
-    aria-label="Trefoil knot. Change shape"
-    aria-description="Drag or use the arrow keys to rotate. Press Enter or Space to change shape, and P to pause or resume rotation."
->
-    <canvas aria-hidden="true"></canvas>
-</button>
+<div class="artifact-container">
+    <button
+        type="button"
+        class="artifact-button"
+        aria-label="Trefoil knot. Change shape"
+        aria-description="Click to change shape. Drag to rotate and add momentum, or use the arrow keys to rotate. Hover to attract particles, or hold and release to scatter them. Press Enter or Space to change shape, and P to pause or resume rotation."
+    >
+        <canvas aria-hidden="true"></canvas>
+    </button>
+    <div class="artifact-annotation" aria-hidden="true">
+        <svg width="35" height="34" viewBox="0 0 35 34">
+            <path d="M32 3 C25 5 18 12 6 27 M6 27 L8 18 M6 27 L15 24" />
+        </svg>
+        <span>
+            <span class="artifact-annotation-name"></span>
+            <span class="artifact-annotation-description"></span>
+        </span>
+    </div>
+</div>
 
 <script>
     import { mountArtifact } from "../scripts/artifact";
@@ -14,6 +25,10 @@
 </script>
 
 <style>
+    .artifact-container {
+        position: relative;
+    }
+
     /* Reserve space before the script loads. The page texture shows through. */
     .artifact-button {
         display: block;
@@ -45,5 +60,68 @@
         inset: 0;
         width: 100%;
         height: 100%;
+    }
+
+    .artifact-annotation {
+        position: absolute;
+        top: 2%;
+        right: 3%;
+        display: flex;
+        align-items: flex-start;
+        gap: 5px;
+        max-width: calc(100% - 20px);
+        color: var(--color-text);
+        font-family: "Caveat", cursive;
+        font-size: 19px;
+        line-height: 1.1;
+        opacity: 0;
+        transform: rotate(-2deg);
+        transition: opacity 250ms ease;
+        pointer-events: none;
+    }
+
+    .artifact-annotation svg {
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.1;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .artifact-annotation-left {
+        right: auto;
+        left: 3%;
+        flex-direction: row-reverse;
+    }
+
+    .artifact-annotation-left svg {
+        transform: scaleX(-1);
+    }
+
+    .artifact-annotation-name,
+    .artifact-annotation-description {
+        display: block;
+    }
+
+    .artifact-annotation-description {
+        max-width: 190px;
+    }
+
+    .artifact-button:focus-visible + .artifact-annotation,
+    .artifact-button[data-annotation-touch] + .artifact-annotation {
+        opacity: 0.75;
+    }
+
+    @media (hover: hover) {
+        .artifact-button:hover + .artifact-annotation {
+            opacity: 0.75;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .artifact-annotation {
+            transition: none;
+        }
     }
 </style>

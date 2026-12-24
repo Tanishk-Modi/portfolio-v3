@@ -1,0 +1,55 @@
+---
+interface Props {
+    top?: string;
+    right?: string;
+    bottom?: string;
+    left?: string;
+    rotation?: string;
+    size?: string;
+    color?: string;
+    opacity?: number;
+}
+
+const {
+    top,
+    right,
+    bottom,
+    left,
+    rotation = "0deg",
+    size = "18px",
+    color = "var(--color-text)",
+    opacity = 0.75,
+} = Astro.props;
+---
+
+<span
+    class="marginalia"
+    aria-hidden="true"
+    style={{ top, right, bottom, left, "--rotation": rotation, "--size": size, color, opacity }}
+>
+    <slot />
+</span>
+
+<style>
+    .marginalia {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-family: "Caveat", cursive;
+        font-size: var(--size);
+        line-height: 1;
+        white-space: nowrap;
+        transform: rotate(var(--rotation));
+        pointer-events: none;
+    }
+
+    .marginalia :global(svg) {
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.15;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+</style>
