@@ -32,7 +32,7 @@ import Marginalia from "../components/Marginalia.astro";
                 >
                     A motorized storage carousel that catalogs physical objects using computer vision. Objects are encoded into CLIP vector embeddings and retrieved by matching text queries through cosine similarity.
 
-                    <figure class="project-diagram">
+                    <figure slot="schematic" class="project-diagram">
                         <img src="/diagrams/fetch-schematic.svg"
                             alt="Fetch cataloging and semantic retrieval pipeline">
                     </figure>
@@ -49,7 +49,7 @@ import Marginalia from "../components/Marginalia.astro";
                 >
                     A pseudo-3D renderer written from scratch in Java without a graphics engine. Includes collision detection, real-time movement, and a woolly mammoth that pursues you using A* pathfinding.
 
-                    <figure class="project-diagram">
+                    <figure slot="schematic" class="project-diagram">
                         <div class="raycasting-schematic">
                             <img src="/diagrams/raycasting-schematic.svg"
                                 alt="Raycasting projection maps one ray to each screen column, alongside A* pathfinding">
@@ -75,7 +75,7 @@ import Marginalia from "../components/Marginalia.astro";
                 >
                     Imagine if Kahoot had a baby with Tinder. This is an Android application that settles the perennial question of what to watch. Friends swipe through movies independently, with Firebase synchronizing votes and detecting unanimous matches in real time.
 
-                    <figure class="project-diagram">
+                    <figure slot="schematic" class="project-diagram">
                         <img src="/diagrams/moviematch-schematic.svg"
                             alt="MovieMatch client and cloud architecture">
                     </figure>

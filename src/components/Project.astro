@@ -28,21 +28,28 @@ const { year, title, description, technologies, github, demo } = Astro.props;
     </summary>
 
     <div class="project-body">
-        <slot />
+        <p class="project-description"><slot /></p>
         {(github || demo) && (
             <div class="project-links">
                 {github && (
                     <a href={github} target="_blank" rel="noopener noreferrer">
-                        GitHub
+                        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                            <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.48-2.69-1.08-2.69-1.08-.36-.92-.89-1.16-.89-1.16-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.21 1.87.86 2.33.66.07-.52.28-.86.51-1.06-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 4.74c.68 0 1.36.09 2 .27 1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.32c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+                        </svg>
+                        Source code
                     </a>
                 )}
                 {demo && (
-                    <a href={demo} target="_blank" rel="noopener noreferrer">
-                        Demo
+                    <a class="demo-link" href={demo} target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                            <path fill="currentColor" d="M4.5 2.5 13 8l-8.5 5.5V2.5Z" />
+                        </svg>
+                        Watch demo
                     </a>
                 )}
             </div>
         )}
+        <slot name="schematic" />
     </div>
 </details>
 
@@ -116,12 +123,16 @@ const { year, title, description, technologies, github, demo } = Astro.props;
         line-height: 1.7;
     }
 
-    .project-diagram {
-    margin: 24px 0 0;
-    max-width: 800px;
+    .project-description {
+        margin: 0;
     }
 
-    .project-diagram img {
+    .project-body :global(.project-diagram) {
+        margin: 24px 0 0;
+        max-width: 800px;
+    }
+
+    .project-body :global(.project-diagram img) {
         display: block;
         width: 100%;
         height: auto;
@@ -129,16 +140,39 @@ const { year, title, description, technologies, github, demo } = Astro.props;
 
     .project-links {
         display: flex;
-        gap: 20px;
-        margin-top: 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
     }
 
     .project-links a {
-        color: var(--color-accent);
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        border: 1px solid #52634d;
+        border-radius: 0;
+        padding: 5px 10px;
+        color: var(--color-text);
         font-size: 13px;
         text-decoration: none;
-        border-bottom: 1px solid var(--color-accent);
-        padding-bottom: 2px;
+        transition: border-color 150ms ease, box-shadow 150ms ease, color 150ms ease;
+    }
+
+    .project-links svg {
+        width: 14px;
+        height: 14px;
+        flex: none;
+    }
+
+    .project-links .demo-link {
+        background: #293a29;
+    }
+
+    .project-links a:hover,
+    .project-links a:focus-visible {
+        border-color: var(--color-accent);
+        color: var(--color-text);
+        box-shadow: 0 0 10px rgba(164, 189, 149, 0.2);
     }
 
     @media (max-width: 1000px) {
