@@ -8,7 +8,15 @@ interface Props {
     description: string;
 }
 
-const { title, description } = Astro.props;
+const {
+    title = "Tanishk Modi | Software Engineer",
+    description = "Tanishk Modi is a computer science student at the University of Maryland interested in software engineering and artificial intelligence."
+} = Astro.props;
+
+const canonicalURL = new URL(
+    Astro.url.pathname,
+    "https://tanishkmodi.com"
+);
 ---
 
 <!DOCTYPE html>
